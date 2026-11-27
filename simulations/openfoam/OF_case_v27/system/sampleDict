@@ -1,0 +1,32 @@
+type sets;
+FoamFile { version 2.0; format ascii; class dictionary; location system; object sampleDict; }
+setFormat raw;
+interpolationScheme cellPoint;
+fields (U p k vorticity);
+sets
+(
+    wakeAxis
+    {
+        type uniform;
+        axis distance;
+        start (0 0 -0.145);
+        end (0 0 0.145);
+        nPoints 120;
+    }
+    radialAbove
+    {
+        type uniform;
+        axis distance;
+        start (-0.30 0 0.03);
+        end (0.30 0 0.03);
+        nPoints 120;
+    }
+    radialBelow
+    {
+        type uniform;
+        axis distance;
+        start (-0.30 0 -0.05);
+        end (0.30 0 -0.05);
+        nPoints 120;
+    }
+);

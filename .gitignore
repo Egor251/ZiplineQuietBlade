@@ -1,0 +1,19 @@
+# OpenFOAM: regenerable solver output (dictionaries and STL stay tracked)
+simulations/openfoam/*/[0-9]*/
+simulations/openfoam/*/constant/polyMesh/
+simulations/openfoam/*/postProcessing/
+simulations/openfoam/*/log.*
+simulations/openfoam/*/*.obj
+
+# Python
+__pycache__/
+*.pyc
+
+# CAD temp / backups
+*.ipt~
+*.FCBak
+models/history/*~
+
+# OS
+Thumbs.db
+desktop.ini

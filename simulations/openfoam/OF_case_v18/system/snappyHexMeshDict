@@ -1,0 +1,56 @@
+FoamFile { version 2.0; format ascii; class dictionary; object snappyHexMeshDict; }
+castellatedMesh true;
+snap true;
+addLayers false;
+geometry
+{
+ prop.stl { type triSurfaceMesh; name prop; }
+}
+castellatedMeshControls
+{
+ maxLocalCells 200000;
+ maxGlobalCells 1000000;
+ minRefinementCells 10;
+ maxLoadUnbalance 0.10;
+ nCellsBetweenLevels 2;
+ features ();
+ refinementSurfaces
+ {
+  prop { level (2 3); patchInfo { type wall; } }
+  }
+ resolveFeatureAngle 30;
+ refinementRegions {};
+ allowFreeStandingZoneFaces true;
+ locationInMesh (0.30 0.30 0.12);
+}
+snapControls
+{
+ nSmoothPatch 3;
+ tolerance 2.0;
+ nSolveIter 30;
+ nRelaxIter 5;
+ nFeatureSnapIter 10;
+ implicitFeatureSnap false;
+ explicitFeatureSnap true;
+ multiRegionFeatureSnap false;
+}
+addLayersControls { relativeSizes true; layers { prop { nSurfaceLayers 1; } } expansionRatio 1.0; finalLayerThickness 0.3; minThickness 0.1; nGrow 0; nRelaxIter 3; nSmoothSurfaceNormals 1; nSmoothThickness 10; nMedialAxisIter 10; nSmoothNormals 3; featureAngle 60; nRelaxIter 5; nSnapFeasibility 3; }
+meshQualityControls
+{
+ maxNonOrtho 65;
+ maxBoundarySkewness 20;
+ maxInternalSkewness 4;
+ maxConcave 80;
+ minFlatness 0.5;
+ minVol 1e-13;
+ minTetQuality 1e-9;
+ minArea -1;
+ minTwist 0.02;
+ minDeterminant 0.001;
+ minFaceWeight 0.05;
+ minVolRatio 0.01;
+ minTriangleTwist -1;
+ nSmoothScale 4;
+ errorReduction 0.75;
+}
+mergeTolerance 1e-6;
